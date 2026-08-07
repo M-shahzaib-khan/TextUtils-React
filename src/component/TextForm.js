@@ -20,6 +20,20 @@ export default function TextForm(props) {
         }
         setText(text.toLowerCase());
     }
+
+    const CopyText = () =>{
+        let text = document.getElementById("myBox");
+        text.select();
+        navigator.clipboard.writeText(text.value);
+
+    }
+
+    const removeExtraSpaces = () => {
+        setText(text.trim());
+        
+    }
+
+
     
     const handleOnChange = (event) => {
         setText(event.target.value);
@@ -34,7 +48,9 @@ export default function TextForm(props) {
                     <textarea className="form-control" value={text} onChange={handleOnChange} id="myBox" rows="7"></textarea>
                 </div>
                 <button className="btn btn-primary mx-2" onClick={handleUpClick}>Convert to Uppercase</button>
-                <button className="btn btn-primary" onClick={handleDownClick}>Convert to Lowercase</button>
+                <button className="btn btn-primary mx-2" onClick={handleDownClick}>Convert to Lowercase</button>
+                <button className="btn btn-primary mx-2" onClick={CopyText}>Copy Text</button>
+                <button className="btn btn-primary mx-2" onClick={removeExtraSpaces}>Trim Text</button>
 
             </div>
 
