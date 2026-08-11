@@ -40,9 +40,9 @@ function App() {
 
         <div className="container my-3">
           <Routes>
-            <Route path="/about" element={<About mode={Mode} />} />
+            <Route exact path="/about" element={<About mode={Mode} />} />
             <Route
-              path="/"
+              exact path="/"
               element={
                 <TextForm
                   heading="Enter the text to analyze below"

@@ -37,7 +37,6 @@ export default function TextForm(props) {
 
     const handleOnChange = (event) => {
         setText(event.target.value);
-        props.showalert("Text has been changed","success");
     }
 
     return (
@@ -45,21 +44,21 @@ export default function TextForm(props) {
             <div className="container" style= {{color:props.mode === 'dark' ? 'white' : 'black'}}>
                 <div className="mb-3" style= {{color:props.mode === 'dark' ? 'white' : 'black'}}>
                     <label htmlFor="myBox" className="form-label" ><h1>{props.heading} </h1></label>
-                    <textarea className="form-control" value={text}  onChange={handleOnChange} style= {{backgroundColor:props.mode === 'dark' ? 'grey' : 'white', color:props.mode === 'dark' ? 'white' : 'black'}}  id="myBox" rows="7"></textarea>
+                    <textarea className="form-control" value={text}  onChange={handleOnChange} style= {{backgroundColor:props.mode === 'dark' ? '#aba1' : 'white', color:props.mode === 'dark' ? 'white' : 'black'}}  id="myBox" rows="7"></textarea>
                 </div>
-                <button className="btn btn-primary mx-2" onClick={handleUpClick}>Convert to Uppercase</button>
-                <button className="btn btn-primary mx-2" onClick={handleDownClick}>Convert to Lowercase</button>
-                <button className="btn btn-primary mx-2" onClick={CopyText}>Copy Text</button>
-                <button className="btn btn-primary mx-2" onClick={removeExtraSpaces}>Trim Text</button>
+                <button disabled={text.length === 0} className="btn btn-primary mx-2 my-2" onClick={handleUpClick}>Convert to Uppercase</button>
+                <button disabled={text.length === 0} className="btn btn-primary mx-2 my-2" onClick={handleDownClick}>Convert to Lowercase</button>
+                <button disabled={text.length === 0} className="btn btn-primary mx-2 my-2" onClick={CopyText}>Copy Text</button>
+                <button disabled={text.length === 0} className="btn btn-primary mx-2 my-2" onClick={removeExtraSpaces}>Trim Text</button>
 
             </div>
 
             <div className="container" style= {{color:props.mode === 'dark' ? 'white' : 'black'}}>
                 <h3>Your text summary</h3>
                 <p>characters count: {text.length}</p>
-                <p>words count:  {text.split(" ").length - 1}</p>
+                <p>words count:  {text.split(" ").filter((element) => { return element.length !== 0 }).length}</p>
                 <h2>Preview</h2>
-                <p>{text.length > 0? text:"Please Enter something to preview"}</p>
+                <p>{text.length > 0? text:"Nothing to Preview"}</p>
             </div>
 
         </>
